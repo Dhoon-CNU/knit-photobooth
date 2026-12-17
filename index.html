@@ -149,6 +149,7 @@ const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const today=(d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,0)}.${String(d.getDate()).padStart(2,0)}`)(new Date());
 const S={who:'solo',tone:'bw',sec:5,paper:'nordic',lay:'strip',size:'story',card:'#fffdf8',text:'Merry Christmas',date:today};
 try{Object.assign(S,JSON.parse(localStorage.getItem('knit4')||'{}'),{date:today})}catch{}
+if(![5,7,10].includes(S.sec))S.sec=5;
 const keep=()=>{try{localStorage.setItem('knit4',JSON.stringify(S))}catch{}};
 
 /* ---------- 포즈: 여기만 고치면 포즈가 바뀜 ---------- */
@@ -267,7 +268,7 @@ function seg(id,key,opts,after){const el=$(id),r=()=>[...el.children].forEach(b=
 const syncs=[],TONES=[['bw','흑백'],['film','필름'],['color','컬러']];
 seg('sWho','who',[['solo','혼자'],['duo','둘이']],hero);
 seg('sTone','tone',TONES);seg('sTone2','tone',TONES,()=>{picks();draw()});
-seg('sSec','sec',[[3,'3초'],[5,'5초'],[10,'10초']]);
+seg('sSec','sec',[[5,'5초'],[7,'7초'],[10,'10초']]);
 seg('sLay','lay',[['strip','네컷 한 줄'],['grid','네컷 네모'],['double','여덟컷 두 줄']],()=>{picks();draw()});
 seg('sSize','size',[['story','스토리 9:16'],['feed','피드 4:5']],draw);
 seg('sCard','card',[['#fffdf8','하양'],['#1d1715','검정'],['#f3c9c6','분홍']],draw);
